@@ -113,7 +113,7 @@ function readAll_(name) {
   const last = sheet.getLastRow();
   if (last < 2) return [];
   const headers = headers_(sheet);
-  const tz = Session.getScriptTimeZone();
+  const tz = SpreadsheetApp.getActive().getSpreadsheetTimeZone(); // ใช้เขตเวลาของสเปรดชีต (ไม่ใช่ของสคริปต์) เพื่อไม่ให้วันที่เลื่อนไป 1 วัน
   const values = sheet.getRange(2, 1, last - 1, headers.length).getValues();
   const idIdx = headers.indexOf('id');
   const out = [];
